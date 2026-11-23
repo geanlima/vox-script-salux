@@ -21,6 +21,7 @@ import {
 import { buildCkcConstraintName } from '../../models/constraint-name.util';
 import { ScriptImportService } from '../../services/script-import.service';
 import { ScriptImportSessionService } from '../../services/script-import-session.service';
+import { ScriptRequestSessionService } from '../../services/script-request-session.service';
 import { SqlGeneratorService } from '../../services/sql-generator.service';
 import { ScriptStorageService } from '../../services/script-storage.service';
 
@@ -79,11 +80,13 @@ export class ScriptFormComponent implements OnInit {
     private readonly scriptStorage: ScriptStorageService,
     private readonly route: ActivatedRoute,
     private readonly scriptImport: ScriptImportService,
-    private readonly importSession: ScriptImportSessionService
+    private readonly importSession: ScriptImportSessionService,
+    private readonly requestSession: ScriptRequestSessionService
   ) {}
 
   ngOnInit(): void {
     this.applyPendingImport();
+    this.applyPendingRequest();
 
     this.scriptStorage.getStorageStatus().subscribe({
       next: (status) => this.storageAvailable.set(status.available),
@@ -560,6 +563,23 @@ export class ScriptFormComponent implements OnInit {
     this.importWarnings.set([]);
     this.importSuccess.set(false);
     this.importedFileName.set('');
+  }
+
+  private applyPendingRequest(): void {
+    const pending = this.requestSession.consumePending();
+    if (!pending) {
+      return;
+    }
+
+    this.form.set(pending);
+    this.savedScriptId.set(null);
+    this.formBaseline.set(this.serializeForm(createEmptyFormData()));
+    this.clearOutput();
+    this.clearImportFeedback();
+    this.storageError.set('');
+    this.storageMessage.set(
+      'Formulário preenchido. Revise os dados e complete os campos obrigatórios antes de gerar.'
+    );
   }
 
   private applyPendingImport(): void {

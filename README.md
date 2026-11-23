@@ -18,6 +18,24 @@ Formulário para montar scripts Oracle com:
 - Download automático do arquivo `.sql`
 - Preview do script gerado
 
+#### Preenchimento por pedido em texto
+
+Em **Descreva o script**, informe um pedido e clique em **Preencher formulário**.
+A interpretação usa regras locais, sem IA ou envio a serviços externos. Revise o
+formulário, complete os campos obrigatórios e clique em **Gerar**.
+
+- Coluna: `criar campo IN_ATIVO na tabela PACIENTE do tipo VARCHAR2(1) comentário "Indicador ativo" card 123`
+- Menu (Módulo Processo): `criar menu processo APUE001_T módulo Horizon descrição "Atendimento" card 123`
+
+Mantenha os dados na ordem dos exemplos. Para coluna, tabela, nome e tipo são
+necessários; tamanho, comentário e card podem ser completados no formulário.
+Para menu, processo, módulo, descrição e card são opcionais no pedido: os dados
+ausentes devem ser revisados ou preenchidos no formulário. O módulo padrão é
+Horizon. Comentário e descrição no pedido devem estar entre aspas duplas.
+Outras instruções, como `NOT NULL` ou valores padrão, devem ser preenchidas
+manualmente. O sistema pede confirmação antes de substituir um formulário já
+preenchido; pedidos não reconhecidos não alteram o formulário.
+
 **Tipos de script suportados:**
 
 | Tipo | Saída gerada |

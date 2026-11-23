@@ -1,0 +1,44 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Script via IA</h1>
+    <p class="page-header__desc">
+      Descreva o script. Quando o pedido for reconhecido, os dados seguem para o cadastro.
+    </p>
+  </div>
+
+  @if (requestError()) {
+    <div class="alert alert--error" role="alert">{{ requestError() }}</div>
+  }
+
+  <section class="card">
+    <div class="card__header">
+      <h2>Descreva o script</h2>
+    </div>
+    <div class="card__body">
+      <div class="form-row">
+        <label class="form-label" for="scriptRequest">Pedido em texto</label>
+        <textarea
+          id="scriptRequest"
+          class="form-input form-textarea"
+          rows="4"
+          [(ngModel)]="requestText"
+          (ngModelChange)="onRequestChange()"
+          placeholder="Ex: criar campo IN_ATIVO na tabela PACIENTE do tipo VARCHAR2(1)"
+        ></textarea>
+        <span class="form-hint">Interpretação local por regras, sem IA. Use os exemplos e a mesma ordem dos dados.</span>
+      </div>
+      <p class="form-hint">
+        Campo: <code>criar campo IN_ATIVO na tabela PACIENTE do tipo VARCHAR2(1) comentário "Indicador ativo" card 123</code>
+      </p>
+      <p class="form-hint">
+        Menu: <code>criar menu processo APUE001_T módulo Horizon descrição "Atendimento" card 123</code>
+      </p>
+      <p class="form-hint">
+        Comentário, descrição e card são opcionais; no menu, processo e módulo também. Use aspas duplas nos textos.
+      </p>
+    </div>
+    <div class="card__footer">
+      <button type="button" class="btn btn--primary" (click)="submit()">Montar e abrir cadastro</button>
+    </div>
+  </section>
+</div>

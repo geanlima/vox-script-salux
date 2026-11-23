@@ -5,6 +5,7 @@ import { DatabaseCompareComponent } from './components/database-compare/database
 import { LoginComponent } from './components/login/login.component';
 import { ScriptFormComponent } from './components/script-form/script-form.component';
 import { ScriptImportComponent } from './components/script-import/script-import.component';
+import { ScriptRequestComponent } from './components/script-request/script-request.component';
 import { ScriptLibraryComponent } from './components/script-library/script-library.component';
 import { SyntaxValidationComponent } from './components/syntax-validation/syntax-validation.component';
 import { authGuard } from './guards/auth.guard';
@@ -19,6 +20,7 @@ export const routes: Routes = [
     canActivate: [authGuard],
     children: [
       { path: '', component: ScriptFormComponent, canDeactivate: [unsavedChangesGuard] },
+      { path: 'script-ia', component: ScriptRequestComponent },
       { path: 'importar', component: ScriptImportComponent },
       { path: 'scripts', component: ScriptLibraryComponent },
       { path: 'validacao', component: SyntaxValidationComponent },
